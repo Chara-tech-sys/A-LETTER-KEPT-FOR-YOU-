@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4b2029">
+<title>A Letter Kept for You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=EB+Garamond:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper:#f2e6cf; --paper-light:#fbf4e6; --ink:#443128;
+  --burgundy:#642b38; --burgundy-dark:#421b25; --gold:#aa8952;
+  --gold-light:#d2b77e; --muted:#806b58;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; min-height:100vh; color:var(--ink);
+  font-family:"EB Garamond",Georgia,serif;
+  background:
+    radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.35),transparent 35%),
+    radial-gradient(ellipse at 85% 80%,rgba(135,91,48,.10),transparent 40%),
+    repeating-linear-gradient(0deg,rgba(95,66,39,.018) 0,rgba(95,66,39,.018) 1px,transparent 1px,transparent 4px),
+    #d8c6a6;
+}
+button{font:inherit}
+.opening{
+  min-height:100svh; display:flex; flex-direction:column; align-items:center;
+  justify-content:center; padding:38px 18px 52px; text-align:center;
+  transition:opacity 1s ease,transform 1s ease;
+}
+.eyebrow{font-size:.78rem;letter-spacing:.28em;text-transform:uppercase;color:var(--burgundy);margin-bottom:16px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
+.opening h1{font-size:clamp(2.8rem,8vw,5.2rem);line-height:.98;margin:0 0 14px;color:var(--burgundy-dark);font-style:italic}
+.opening .intro{font-size:1.25rem;color:#6d5948;margin:0 0 34px}
+.envelope-button{border:0;background:none;padding:0;cursor:pointer;max-width:360px;width:min(86vw,360px);filter:drop-shadow(0 17px 18px rgba(54,30,20,.22));transition:transform .5s ease}
+.envelope-button:hover{transform:translateY(-5px)}
+.envelope{position:relative;height:225px;background:#e8d6b6;border:1px solid #b99a68;overflow:hidden}
+.envelope:before,.envelope:after{content:"";position:absolute;inset:0}
+.envelope:before{background:linear-gradient(145deg,transparent 49.5%,#d2bd98 50%,transparent 50.5%),linear-gradient(215deg,transparent 49.5%,#d9c5a2 50%,transparent 50.5%)}
+.envelope:after{background:linear-gradient(32deg,transparent 49.5%,rgba(125,87,49,.2) 50%,transparent 50.5%),linear-gradient(328deg,transparent 49.5%,rgba(125,87,49,.15) 50%,transparent 50.5%)}
+.envelope-top{position:absolute;z-index:2;top:0;left:0;width:100%;height:58%;background:#e1cda9;clip-path:polygon(0 0,100% 0,50% 100%);border-bottom:1px solid #b99a68;transform-origin:top;transition:transform .8s ease}
+.seal{position:absolute;z-index:4;left:50%;top:54%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#914b56,#632633 65%,#431a24);color:#e9d4a7;border:2px solid #a97957;box-shadow:0 3px 8px #67432e66;font-family:"Cormorant Garamond",serif;font-size:1.6rem}
+.envelope-caption{font-size:1rem;letter-spacing:.12em;text-transform:uppercase;color:var(--burgundy);margin-top:18px}
+.hint{font-size:1rem;color:#806b58;margin-top:7px}
+.opening.opened{opacity:0;transform:translateY(-18px);pointer-events:none;position:absolute;inset:0;min-height:100svh}
+main{display:none;opacity:0;transition:opacity 1.2s ease;padding:35px 14px 65px}
+main.visible{display:block;opacity:1}
+.paper{
+  position:relative;max-width:760px;margin:0 auto;padding:clamp(27px,6vw,66px);
+  background:
+   radial-gradient(ellipse at 0 0,rgba(174,137,79,.10),transparent 34%),
+   radial-gradient(ellipse at 100% 100%,rgba(174,137,79,.10),transparent 34%),var(--paper-light);
+  border:1px solid #c8ae7c;box-shadow:0 18px 55px rgba(54,30,20,.20);
+}
+.paper:before{content:"";position:absolute;inset:9px;border:1px solid rgba(170,137,82,.42);pointer-events:none}
+.corner{position:absolute;color:var(--gold);font-size:1.4rem;opacity:.75}
+.corner.tl{top:15px;left:19px}.corner.tr{top:15px;right:19px}.corner.bl{bottom:15px;left:19px}.corner.br{bottom:15px;right:19px}
+.letter-top{text-align:center;margin:0 auto 34px}
+.ornament{color:var(--gold);letter-spacing:.35em;font-size:1rem}
+.letter-top h2{font-size:clamp(2rem,6vw,3.3rem);color:var(--burgundy);font-style:italic;margin:8px 0 4px}
+.rule{height:1px;max-width:210px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:16px auto}
+.letter{position:relative;z-index:1;font-size:clamp(1.12rem,2.5vw,1.35rem);line-height:1.72}
+.letter p{margin:0 0 1.15em}
+.letter .salutation{font-size:1.35em;color:var(--burgundy);margin-bottom:1em}
+.letter .signoff{margin-top:1.7em;margin-bottom:0}
+.signature{font-family:"Great Vibes",cursive;font-size:2.7rem;color:var(--burgundy);line-height:1.25;margin-top:3px}
+.music-box{
+  margin:38px auto 28px;max-width:410px;padding:17px 20px;text-align:center;
+  border:1px solid rgba(170,137,82,.65);background:rgba(232,216,185,.42)
+}
+.music-label{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.music-title{font-family:"Cormorant Garamond",serif;font-size:1.35rem;color:var(--burgundy);margin:5px 0 12px}
+.music-controls{display:flex;align-items:center;justify-content:center;gap:12px}
+.music-controls button{border:1px solid var(--gold);background:var(--burgundy);color:#f8ecd5;border-radius:50%;width:42px;height:42px;cursor:pointer;font-size:1rem}
+.music-controls button:hover{background:var(--burgundy-dark)}
+.music-note{font-size:.9rem;color:var(--muted);margin-top:9px}
+.surprise{text-align:center;margin:35px auto 4px}
+.surprise-intro{font-size:1rem;color:var(--muted);margin-bottom:12px}
+.locket{
+  width:70px;height:70px;border-radius:50%;border:2px solid #9e7b46;
+  background:radial-gradient(circle at 32% 27%,#f5e5bd,#c3a36b 65%,#8c683c);
+  color:#6c2635;font-size:1.8rem;box-shadow:inset 0 0 0 4px rgba(255,246,218,.4),0 5px 12px #4c352433;
+  cursor:pointer;transition:transform .4s ease
+}
+.locket:hover{transform:rotate(-8deg) scale(1.05)}
+.reveal{min-height:30px;margin-top:12px;font-family:"Great Vibes",cursive;font-size:2rem;color:var(--burgundy);opacity:0;transition:opacity .5s}
+.reveal.show{opacity:1}
+.footer{text-align:center;margin-top:34px;color:var(--muted);font-size:.9rem;letter-spacing:.08em}
+.footer .flourish{font-size:1.4rem;color:var(--gold);margin-bottom:8px}
+@media(max-width:520px){
+  .opening{padding-inline:20px}.envelope{height:190px}
+  main{padding:18px 10px 40px}
+  .paper{padding:34px 25px}
+  .paper:before{inset:7px}
+  .letter{line-height:1.65}
+  .corner{font-size:1.1rem}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<section class="opening" id="opening">
+  <div class="eyebrow">A small keepsake</div>
+  <h1>A Letter Kept<br>for You</h1>
+  <p class="intro">Somewhere, a letter was waiting for you.</p>
+  <button class="envelope-button" id="openLetter" aria-label="Open the letter">
+    <div class="envelope">
+      <div class="envelope-top"></div>
+      <div class="seal">C</div>
+    </div>
+    <div class="envelope-caption">Open when you're ready</div>
+  </button>
+  <div class="hint">A little something, from me to you.</div>
+</section>
+
+<main id="mainLetter">
+  <article class="paper">
+    <span class="corner tl">✧</span><span class="corner tr">✧</span>
+    <span class="corner bl">✧</span><span class="corner br">✧</span>
+    <header class="letter-top">
+      <div class="ornament">❧ &nbsp; ✦ &nbsp; ❧</div>
+      <h2>A letter for Caleb</h2>
+      <div class="rule"></div>
+    </header>
+
+    <div class="letter">
+      <p class="salutation">Caleb,</p>
+      <p>I know last time you asked me why I like you and I said "your face," and you were disappointed. I'm sorry, I didn't know how to put my thoughts together then. So let me try now.</p>
+      <p>I like you because you're so easy to talk to.</p>
+      <p>Do you remember how your sister gave you my number? Honestly, I wasn't expecting you to text. But you actually texted, and from there, we hit it off. I always looked forward to talking to you because you were so free and friendly.</p>
+
+      <p class="salutation">Oh, my darling boy,</p>
+      <p>I like how thoughtful you are.</p>
+      <p>I like the way you look at me. I melt. Those eyes, chico, they never lie.</p>
+      <p>I like how you listen to all my gossip and random stories about my obsession with cats.</p>
+      <p>I also remember that night I was returning to school and you asked me to share my location. I felt safe.</p>
+      <p>And before I knew it, I was in love with you.</p>
+      <p>Not just your face, Caleb, but your personality, your smile, your serious face, your nervousness and your little habits. I love the person you are.</p>
+      <p>So if you ask me again, "Why did you fall for me?" I honestly don't know how to explain it. I just know I did. Sometimes, you don't have all the words for something; you just know. I didn't fall for a list of things about you. I fell for you as a person.</p>
+      <p>Sometimes I look at you while you're talking, laughing or just being you, and I have this quiet thought that I really hope life is kind enough to let me keep you.</p>
+      <p>And if we could go back to the first time we met, knowing everything we know now, I'd still choose you over and over again. 🤭</p>
+      <p>I don't think a special occasion is always needed to remind someone that they matter. Sometimes, a person simply crosses your mind, and you find yourself wishing you could give them something small and meaningful.</p>
+      <p>So, here is a little something from me to you.</p>
+      <p>I hope life is gentle with you. I hope you find reasons to laugh on ordinary days, courage when things feel difficult, and little moments that remind you how loved and appreciated you are.</p>
+      <p>There are memories I hold close and words I may not always say out loud. I hope this little letter reminds you that you are thought of, appreciated and loved.</p>
+      <p>Whenever you come across this, I hope it makes you smile.</p>
+      <p class="signoff">Yours,</p>
+      <div class="signature">Chara</div>
+    </div>
+
+    <section class="music-box" aria-label="Music player">
+      <div class="music-label">A song to accompany this letter</div>
+      <div class="music-title">I Hear a Symphony · Cody Fry</div>
+      <div class="music-controls">
+        <button id="playMusic" aria-label="Play music">▶</button>
+        <button id="pauseMusic" aria-label="Pause music">Ⅱ</button>
+      </div>
+      <div class="music-note" id="musicStatus">Press play whenever you'd like to listen.</div>
+      <!-- Replace the placeholder below with the direct audio URL you provide. -->
+      <audio id="song" preload="none" src="PASTE_MUSIC_URL_HERE"></audio>
+    </section>
+
+    <section class="surprise">
+      <div class="ornament">✧ &nbsp; A little secret &nbsp; ✧</div>
+      <p class="surprise-intro">There's one more thing for you to find.</p>
+      <button class="locket" id="locket" aria-label="Open the locket">♡</button>
+      <div class="reveal" id="revealText">why are you gay</div>
+    </section>
+
+    <footer class="footer">
+      <div class="flourish">❧ ✦ ❧</div>
+      A little keepsake, made with love.
+    </footer>
+  </article>
+</main>
+
+<script>
+const openButton = document.getElementById('openLetter');
+const opening = document.getElementById('opening');
+const mainLetter = document.getElementById('mainLetter');
+openButton.addEventListener('click', () => {
+  openButton.querySelector('.envelope-top').style.transform = 'rotateX(180deg)';
+  openButton.querySelector('.seal').style.opacity = '0';
+  window.setTimeout(() => {
+    opening.classList.add('opened');
+    mainLetter.classList.add('visible');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }, 550);
+});
+const audio = document.getElementById('song');
+const statusText = document.getElementById('musicStatus');
+document.getElementById('playMusic').addEventListener('click', async () => {
+  if (!audio.getAttribute('src') || audio.getAttribute('src') === 'PASTE_MUSIC_URL_HERE') {
+    statusText.textContent = 'Add your music link to the audio source in the HTML first.';
+    return;
+  }
+  try { await audio.play(); statusText.textContent = 'Now playing.'; }
+  catch(e) { statusText.textContent = 'The song could not be played. Please check the music link.'; }
+});
+document.getElementById('pauseMusic').addEventListener('click', () => {
+  audio.pause(); statusText.textContent = 'Paused.';
+});
+document.getElementById('locket').addEventListener('click', () => {
+  document.getElementById('revealText').classList.toggle('show');
+});
+</script>
+</body>
+</html>
